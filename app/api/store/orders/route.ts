@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     !Number.isInteger((item as Record<string, unknown>).quantity) ||
     Number((item as Record<string, unknown>).quantity) < 1 ||
     Number((item as Record<string, unknown>).quantity) > 20
-  ))) {
+  )) {
     return Response.json({ error: "Your shopping bag contains invalid items. Please refresh and try again." }, { status: 400 });
   }
 
