@@ -15,14 +15,15 @@ Set these in Vercel and local development:
 Never expose a Supabase service-role key in browser code.
 
 ## Supabase setup
-1. Open the Supabase SQL editor for the FULUS commerce project.
-2. Run `supabase/migrations/0001_fulus_commerce.sql`.
-3. Create the first admin user through Supabase Authentication (invite or create user).
-4. Insert the matching profile using the authenticated user's UUID:
-   `insert into public.fulus_admin_profiles(id,full_name,role) values ('AUTH_USER_UUID','FULUS Owner','owner');`
-5. Configure the two public environment variables in the Vercel project and redeploy.
+The additive FULUS storefront commerce migration is recorded at `supabase/migrations/0001_fulus_commerce.sql` and has been applied to the existing FULUS backend project.
 
-The migration creates isolated `fulus_*` commerce tables and a `fulus-product-images` bucket. It does not copy the unrelated legacy business schema or its content.
+To provision the first administrator:
+1. Create or invite the administrator through Supabase Authentication.
+2. Insert the matching profile using that authenticated user's UUID:
+   `insert into public.fulus_admin_profiles(id,full_name,role) values ('AUTH_USER_UUID','FULUS Owner','owner');`
+3. Sign in at `/admin/login`.
+
+The migration creates isolated `fulus_*` commerce tables and a `fulus-product-images` bucket. Existing FULUS POS tables and customer business data are left untouched. This keeps the storefront's online catalogue and orders separate until a deliberate POS/inventory sync contract is designed.
 
 ## Current commerce scope
 - Public FULUS storefront catalogue reads active products from `fulus_products`.
