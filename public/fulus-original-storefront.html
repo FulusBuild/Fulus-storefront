@@ -96,7 +96,7 @@ async function loadStoreSettings(){
     var response=await fetch("/api/store/settings",{cache:"no-store"});
     if(!response.ok)return;
     var settings=await response.json();
-    var digits=String(settings.whatsapp_number||"").replace(/\\D/g,"");
+    var digits=String(settings.whatsapp_number||"").replace(/\D/g,"");
     var whatsapp=$("#whatsappLink");
     if(whatsapp&&digits.length>=7){whatsapp.href="https://wa.me/"+digits;whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";whatsapp.textContent="WhatsApp ↗"}
     var contact=$("#storeContact");
