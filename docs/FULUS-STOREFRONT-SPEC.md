@@ -9,7 +9,7 @@ This document records the requested scope and acceptance criteria for the FULUS 
 
 ## 1. Brand and visual identity
 
-Position FULUS as premium but accessible, modern, technology-driven, trustworthy and international, with room for retail and wholesale expansion. Avoid the visual language of an ordinary neighbourhood accessories shop.
+Position FULUS as premium but accessible, modern, technology-driven, trustworthy and international, focused on direct-to-customer retail. Avoid the visual language of an ordinary neighbourhood accessories shop.
 
 - Dark premium aesthetic with electric-blue accents.
 - Background `#0b0c0e`; primary text `#eef0f3`; muted text `#8d929b`.
@@ -129,17 +129,9 @@ Heading: **“COME IN. / FIND YOUR NEXT ESSENTIAL.”**
 
 Show configurable store location(s), opening hours, contact information, a Google Maps integration placeholder and WhatsApp contact action. Include a store enquiry form with name, phone number, product of interest and message; show a polished confirmation state on submission. Store details must support multiple locations and remain configurable.
 
-## 10. Wholesale and partnerships
-
-Heading: **“BUY MORE. / GROW WITH FULUS.”**
-
-Description: “Looking to stock your shop or grow your retail business? Fulus is building a reliable supply network for phone accessories and mobile technology products.”
-
-Communicate competitive wholesale pricing, product sourcing and supply, and long-term business partnerships. “BECOME A RESELLER” opens a wholesale enquiry form with business name, contact person, phone, email, country, city, estimated monthly purchasing volume and product categories of interest.
-
 ## 11. Footer
 
-Use a giant FULUS wordmark in Barlow Condensed 700 with a white-to-grey text gradient. Include links for Shop, Categories, Wholesale, About Fulus, Contact, Privacy Policy and Terms and Conditions, plus social links and the brand sign-off above.
+Use a giant FULUS wordmark in Barlow Condensed 700 with a white-to-grey text gradient. Include links for Shop, Categories, Retail, About Fulus, Contact, Privacy Policy and Terms and Conditions, plus social links and the brand sign-off above.
 
 ## 12. Mobile, accessibility and performance
 
@@ -157,13 +149,13 @@ Use a giant FULUS wordmark in Barlow Condensed 700 with a white-to-grey text gra
 Build a clear, extensible architecture for:
 - Product management, categories, variants, pricing and inventory.
 - Shopping cart, orders, customer information, checkout and payment integration.
-- Delivery options and wholesale enquiries.
+- Delivery options and Retail enquiries.
 
 Keep product data separate from presentation. Prepare integration boundaries for future FULUS business-management software:
 - Shared product catalogue and real-time inventory.
 - Multiple physical locations and branch-specific stock.
 - Sales synchronisation, customer records and order management.
-- Wholesale pricing and financial reporting.
+- Retail pricing and financial reporting.
 - Online purchases should eventually create orders in FULUS management software.
 - Inventory should update when an order is confirmed, according to configured payment/order rules.
 
