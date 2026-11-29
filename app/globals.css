@@ -58,3 +58,31 @@
 .cart-drawer{padding:25px 20px}.quickview{grid-template-columns:1fr;max-height:90vh;overflow:auto}.quickview-image{min-height:230px;max-height:280px}.quickview-copy{padding:28px}.quickview-copy h2{font-size:38px}.quickview-copy>p:not(.kicker){margin:0 0 12px}
 }
 @media(prefers-reduced-motion:reduce){.fulus-store *,.fulus-store *:before,.fulus-store *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Admin shell shares the storefront's editorial type, blue accents and fine-line treatment. */
+.fulus-admin{--admin-blue:#3d7bff;--admin-line:rgba(255,255,255,.1);background:#0b0c0e}
+.admin-rail{background:#090a0c;border-right:1px solid var(--admin-line);box-shadow:12px 0 45px rgba(0,0,0,.12)}
+.admin-brand{display:flex;align-items:center;gap:12px;color:#f1f3f6}
+.admin-brand-mark{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(61,123,255,.7);color:#78a2ff;font:600 25px "Barlow Condensed",sans-serif;transform:rotate(-8deg)}
+.admin-brand b{display:block;font:700 25px "Barlow Condensed",sans-serif;letter-spacing:.13em;line-height:1}
+.admin-brand small{display:block;margin-top:4px;color:#6f7784;font:600 7px Inter,sans-serif;letter-spacing:.2em}
+.admin-section-label{color:#77808e;font:600 9px "Barlow Semi Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.admin-section-label span{color:var(--admin-blue);padding:0 6px}
+.admin-nav-link{position:relative;display:flex;align-items:center;gap:12px;padding:13px 12px;border:1px solid transparent;color:#969eaa;font:600 11px "Barlow Semi Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
+.admin-nav-link:hover{color:#fff;border-color:rgba(61,123,255,.25);background:rgba(61,123,255,.07)}
+.admin-nav-link:focus-visible{outline:1px solid var(--admin-blue);outline-offset:2px}
+.admin-nav-arrow{margin-left:auto;opacity:0;color:#83a8ff;transition:opacity .2s}.admin-nav-link:hover .admin-nav-arrow{opacity:1}
+.admin-account{padding:16px;border:1px solid var(--admin-line);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.admin-signout{display:flex;align-items:center;gap:8px;color:#89aaff;font:600 9px "Barlow Semi Condensed",sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.admin-rail-foot{margin-top:18px;color:#4e5662;font:600 7px "Barlow Semi Condensed",sans-serif;letter-spacing:.2em}
+.admin-topbar{height:68px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--admin-line);background:rgba(11,12,14,.9)}
+.admin-store-link{display:flex;align-items:center;gap:9px;color:#9ba6b7;font:600 9px "Barlow Semi Condensed",sans-serif;letter-spacing:.16em}
+.admin-store-link:hover{color:#9bbaff}
+.admin-mobile-nav{display:flex;gap:7px;overflow-x:auto;padding:11px 16px;border-bottom:1px solid var(--admin-line);background:#090a0c}
+.admin-mobile-nav a,.admin-mobile-nav button{display:flex;align-items:center;gap:7px;white-space:nowrap;padding:9px 11px;border:1px solid var(--admin-line);background:transparent;color:#b0b8c5;font:600 9px "Barlow Semi Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.admin-mobile-nav form{flex:0 0 auto}
+.admin-content h1,.admin-content h2,.admin-content h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.025em}
+.admin-content .panel{border-radius:2px;border-color:var(--admin-line);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.admin-content .btn-primary{border-radius:2px;font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.16em}
+.admin-content .field{border-radius:2px;background:#090a0c}
+.admin-content .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.2em}
