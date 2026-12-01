@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, BatteryCharging, Check, Headphones, Minus, Plus, Search, ShieldCheck, ShoppingBag, X, Zap } from "lucide-react";
+import { Plus, Search, ShoppingBag, X, Zap } from "lucide-react";
 
 type Product = {
   id: string;
