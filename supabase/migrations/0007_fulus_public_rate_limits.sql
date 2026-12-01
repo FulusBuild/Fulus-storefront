@@ -138,6 +138,11 @@ begin
        or item.quantity is null
        or item.quantity < 1
        or item.quantity > 20
+  ) or exists (
+    select 1
+    from jsonb_to_recordset(p_items) as item(product_id uuid, quantity integer)
+    group by item.product_id
+    having sum(item.quantity) > 20
   ) then
     raise exception 'Your bag contains invalid quantities.';
   end if;
