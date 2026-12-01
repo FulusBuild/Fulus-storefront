@@ -8,6 +8,9 @@ create table if not exists public.fulus_public_rate_limits (
   request_count integer not null check (request_count > 0)
 );
 
+create index if not exists fulus_public_rate_limits_window_idx
+  on public.fulus_public_rate_limits(window_started_at);
+
 alter table public.fulus_public_rate_limits enable row level security;
 revoke all on table public.fulus_public_rate_limits from public, anon, authenticated;
 
@@ -47,13 +50,17 @@ begin
   -- fail-closed shared bucket if the request context has no address.
   v_client_ip := nullif(
     btrim(split_part(coalesce(
-      v_headers ->> 'x-forwarded-for',
       v_headers ->> 'cf-connecting-ip',
       v_headers ->> 'x-real-ip',
+      v_headers ->> 'x-forwarded-for',
       'unknown'
     ), ',', 1)),
     ''
   );
+
+  -- Keep the limiter table bounded as new client addresses appear over time.
+  delete from public.fulus_public_rate_limits
+    where window_started_at < v_now - interval '48 hours';
 
   v_key := md5(p_scope || ':' || coalesce(v_client_ip, 'unknown'));
 
