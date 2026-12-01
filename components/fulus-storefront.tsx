@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BatteryCharging, Check, ChevronDown, Headphones, Menu, Minus, Plus, Search, ShieldCheck, ShoppingBag, X, Zap } from "lucide-react";
 
@@ -47,7 +47,7 @@ export default function FulusStorefront({ products }: { products: Product[] }) {
 
   function add(product: Product) {
     setCart((old) => old.some((line) => line.product.id === product.id)
-      ? old.map((line) => line.product.id === product.id ? { ...line, quantity: line.quantity + 1 } : line)
+      ? old.map((line) => line.product.id === product.id ? { ...line, quantity: Math.min(20, line.quantity + 1) } : line)
       : [...old, { product, quantity: 1 }]);
     setCartOpen(true);
     setOrderConfirmation(null);
