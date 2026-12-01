@@ -15,7 +15,7 @@ Set these in Vercel and local development:
 Never expose a Supabase service-role key in browser code.
 
 ## Supabase setup
-The additive FULUS storefront commerce migration is recorded at `supabase/migrations/0001_fulus_commerce.sql` and has been applied to the existing FULUS backend project.
+The additive FULUS commerce schema starts at `supabase/migrations/0001_fulus_commerce.sql`. Apply every migration not yet recorded in Supabase, in numeric order. In particular, apply `0006_fulus_order_lifecycle_and_roles.sql` before enabling customer order submission. Do not assume a GitHub migration file has been applied to the live database.
 
 To provision the first administrator:
 1. Create or invite the administrator through Supabase Authentication.
@@ -28,7 +28,10 @@ The migration creates isolated `fulus_*` commerce tables and a `fulus-product-im
 ## Current commerce scope
 - Public FULUS storefront catalogue reads active products from `fulus_products`.
 - Admin overview, product creation/editing, inventory and image upload.
-- Order list and order/payment status updates.
+- Customer order requests, atomic stock reservation, order tracking and owner/admin order/payment status updates.
+- Cancelling an order releases its reserved stock once; cancelled orders cannot be reopened.
+- Product image uploads validate both declared MIME type and file signature.
+- The public catalogue requests only columns explicitly granted to anonymous users.
 - Storefront and admin share the FULUS dark/electric-blue identity.
 
-Payment processing, delivery integrations, checkout and automated inventory reservation are intentionally not represented as active until their providers and business rules are configured.
+FULUS is retail-only; wholesale enquiry and trade-partner features are intentionally excluded. The cart now submits an order request and reserves stock atomically. It does not collect payment or confirm delivery. Payment-provider and delivery integrations must be configured separately before paid online checkout can be enabled.
