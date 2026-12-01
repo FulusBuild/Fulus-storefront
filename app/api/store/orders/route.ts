@@ -51,11 +51,17 @@ export async function POST(request: Request) {
   if (error || !Array.isArray(order) || !order[0]) {
     console.error("FULUS order placement failed:", error?.message);
     const outOfStock = Boolean(error?.message?.includes("no longer available"));
+    const rateLimited = Boolean(error?.message?.includes("FULUS_RATE_LIMIT"));
     return Response.json({
-      error: outOfStock
-        ? "A product in your bag is no longer available or has insufficient stock. Refresh the catalogue and try again."
-        : "Order submission is temporarily unavailable. Please try again shortly.",
-    }, { status: outOfStock ? 409 : 503, headers: { "Cache-Control": "no-store" } });
+      error: rateLimited
+        ? "Too many order requests. Please wait a little before trying again."
+        : outOfStock
+          ? "A product in your bag is no longer available or has insufficient stock. Refresh the catalogue and try again."
+          : "Order submission is temporarily unavailable. Please try again shortly.",
+    }, {
+      status: rateLimited ? 429 : outOfStock ? 409 : 503,
+      headers: { "Cache-Control": "no-store", ...(rateLimited ? { "Retry-After": "3600" } : {}) },
+    });
   }
 
   return Response.json({
