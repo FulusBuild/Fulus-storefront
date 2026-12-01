@@ -97,7 +97,7 @@ begin
     raise exception 'Enter a valid email address.';
   end if;
 
-  if jsonb_typeof(p_items) <> 'array' then
+  if coalesce(jsonb_typeof(p_items), '') <> 'array' then
     raise exception 'Your bag contains invalid items.';
   end if;
 
@@ -227,8 +227,8 @@ begin
     raise exception 'You are not authorised to update FULUS orders.';
   end if;
 
-  if p_status not in ('new', 'processing', 'ready', 'shipped', 'completed', 'cancelled')
-     or p_payment_status not in ('pending', 'paid', 'failed', 'refunded') then
+  if coalesce(p_status, '') not in ('new', 'processing', 'ready', 'shipped', 'completed', 'cancelled')
+     or coalesce(p_payment_status, '') not in ('pending', 'paid', 'failed', 'refunded') then
     raise exception 'Invalid order or payment status.';
   end if;
 
