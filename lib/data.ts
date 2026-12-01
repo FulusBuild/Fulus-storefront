@@ -32,6 +32,45 @@ export type PublicProduct = Pick<
   | "created_at"
 >;
 
+export type PublicStoreSettings = {
+  store_name: string;
+  support_email: string | null;
+  whatsapp_number: string | null;
+  currency: string;
+};
+
+export async function getPublicStoreSettings(): Promise<PublicStoreSettings> {
+  const fallback: PublicStoreSettings = {
+    store_name: "FULUS",
+    support_email: null,
+    whatsapp_number: null,
+    currency: "NGN",
+  };
+
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return fallback;
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("fulus_store_settings")
+    .select("store_name,support_email,whatsapp_number,currency")
+    .eq("id", 1)
+    .maybeSingle();
+
+  if (error || !data) {
+    if (error) console.error("FULUS public settings query failed:", error.message);
+    return fallback;
+  }
+
+  return {
+    store_name: data.store_name || fallback.store_name,
+    support_email: data.support_email,
+    whatsapp_number: data.whatsapp_number,
+    currency: data.currency || fallback.currency,
+  };
+}
+
 export type Order = {
   id: string;
   order_number: string;
