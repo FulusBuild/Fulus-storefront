@@ -20,8 +20,16 @@ export async function POST(request: Request) {
     p_phone: phone,
   });
   if (error) {
-    console.error("FULUS order tracking failed:", error.message);
-    return Response.json({ error: "Order tracking is temporarily unavailable. Please try again." }, { status: 503 });
+    const rateLimited = error.message.includes("FULUS_RATE_LIMIT");
+    if (!rateLimited) console.error("FULUS order tracking failed:", error.message);
+    return Response.json({
+      error: rateLimited
+        ? "Too many tracking attempts. Please wait 15 minutes before trying again."
+        : "Order tracking is temporarily unavailable. Please try again.",
+    }, {
+      status: rateLimited ? 429 : 503,
+      headers: { "Cache-Control": "no-store", ...(rateLimited ? { "Retry-After": "900" } : {}) },
+    });
   }
   if (!Array.isArray(matches) || !matches[0]) {
     return Response.json({ error: "We couldn't find an order matching those details." }, { status: 404 });
