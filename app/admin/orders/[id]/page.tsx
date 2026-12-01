@@ -81,6 +81,7 @@ export default async function OrderDetail({ params, searchParams }: {
           <select name="status" defaultValue={order.status} className="field mt-2" disabled={order.status === "cancelled"}>
             {["new", "processing", "ready", "shipped", "completed", "cancelled"].map((value) => <option key={value} value={value}>{value}</option>)}
           </select>
+          {order.status === "cancelled" && <input type="hidden" name="status" value="cancelled"/>}
         </label>
         <label className="block text-xs text-mute mt-5">PAYMENT STATUS
           <select name="payment_status" defaultValue={order.payment_status} className="field mt-2">
@@ -90,7 +91,7 @@ export default async function OrderDetail({ params, searchParams }: {
         <p className="text-[11px] text-mute mt-4">
           Stock is reserved immediately when an order is placed. Cancelling restores reserved quantities once. Cancelled orders cannot be reopened.
         </p>
-        <button className="btn-primary w-full mt-6" disabled={order.status === "cancelled"}><Save size={14}/> SAVE ORDER</button>
+        <button className="btn-primary w-full mt-6"><Save size={14}/> {order.status === "cancelled" ? "UPDATE PAYMENT" : "SAVE ORDER"}</button>
       </form>
     </div>
   </>;
