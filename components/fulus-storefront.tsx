@@ -9,6 +9,12 @@ type Product = {
   price: number; compare_at_price: number | null; image_url: string | null; featured: boolean;
 };
 type CartLine = { product: Product; quantity: number };
+type StoreSettings = {
+  store_name: string;
+  support_email: string | null;
+  whatsapp_number: string | null;
+  currency: string;
+};
 
 const money = (value: number) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(value);
 const categories = ["ALL", "CHARGING", "AUDIO", "PROTECTION", "ACCESSORIES"];
@@ -19,7 +25,7 @@ const categoryTerms: Record<string, string[]> = {
 };
 const knownCategoryTerms = Object.values(categoryTerms).flat();
 
-export default function FulusStorefront({ products }: { products: Product[] }) {
+export default function FulusStorefront({ products, settings }: { products: Product[]; settings: StoreSettings }) {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -130,7 +136,7 @@ export default function FulusStorefront({ products }: { products: Product[] }) {
 
 
 
-    <footer className="store-footer"><div className="footer-top"><a className="wordmark" href="#top"><span className="wordmark-symbol">F</span><span>FULUS<small>POWER YOUR EVERYDAY</small></span></a><div className="footer-links"><a href="#collection">COLLECTION</a><a href="#bench">OUR STANDARD</a><a href="mailto:hello@fulus.com">CONTACT</a></div><a className="back-top" href="#top">BACK TO TOP <ArrowUpRight size={14}/></a></div><div className="footer-word">FULUS<span>.</span></div><div className="footer-bottom"><span>© {new Date().getFullYear()} FULUS. ALL RIGHTS RESERVED.</span><span>QUALITY / TRUST / TECHNOLOGY / COMMERCE</span><a href="/admin/login">ADMIN ACCESS ↗</a></div></footer>
+    <footer className="store-footer"><div className="footer-top"><a className="wordmark" href="#top"><span className="wordmark-symbol">F</span><span>FULUS<small>POWER YOUR EVERYDAY</small></span></a><div className="footer-links"><a href="#collection">COLLECTION</a><a href="#bench">OUR STANDARD</a>{settings.whatsapp_number ? <a href={"https://wa.me/" + settings.whatsapp_number.replace(/\\D/g, "")} target="_blank" rel="noreferrer">WHATSAPP</a> : settings.support_email ? <a href={"mailto:" + settings.support_email}>EMAIL US</a> : <a href="#collection">CONTACT</a>}</div><a className="back-top" href="#top">BACK TO TOP <ArrowUpRight size={14}/></a></div><div className="footer-word">FULUS<span>.</span></div><div className="footer-bottom"><span>© {new Date().getFullYear()} FULUS. ALL RIGHTS RESERVED.</span><span>QUALITY / TRUST / TECHNOLOGY / COMMERCE</span><a href="/admin/login">ADMIN ACCESS ↗</a></div></footer>
     <div className="grain-layer"/>
 
     {cartOpen && <div className="drawer-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setCartOpen(false); }}><aside className="cart-drawer"><div className="drawer-head"><div><p className="kicker">YOUR SELECTION</p><h2>THE BAG <span>({count})</span></h2></div><button className="icon-button" onClick={() => setCartOpen(false)} aria-label="Close bag"><X/></button></div>{orderConfirmation ? <div className="cart-confirmation"><div className="empty-icon"><Check size={26}/></div><p className="kicker">ORDER RECEIVED</p><h3>THANK YOU.</h3><p>Your order request has been recorded. Our team will confirm delivery and payment arrangements with you.</p><strong>{orderConfirmation.order_number}</strong><span>{money(Number(orderConfirmation.total_amount))}</span><a className="button-blue full-button" href="/track-order">TRACK YOUR ORDER <ArrowUpRight size={15}/></a><button className="text-link" onClick={() => { setOrderConfirmation(null); setCartOpen(false); }}>CONTINUE SHOPPING</button></div> : cart.length ? <><div className="cart-lines">{cart.map((line) => <div className="cart-line" key={line.product.id}><div className="cart-thumb">{line.product.image_url ? <img src={line.product.image_url} alt=""/> : <Zap/>}</div><div className="cart-line-info"><b>{line.product.name}</b><span>{money(line.product.price)}</span><div className="quantity-control"><button onClick={() => change(line.product.id, -1)} aria-label="Decrease quantity"><Minus size={12}/></button><span>{line.quantity}</span><button onClick={() => change(line.product.id, 1)} aria-label="Increase quantity"><Plus size={12}/></button></div></div><strong>{money(line.product.price * line.quantity)}</strong></div>)}</div><div className="cart-summary">
