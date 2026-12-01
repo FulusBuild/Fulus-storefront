@@ -1,6 +1,6 @@
 # FULUS Storefront & Commerce Admin
 
-Premium FULUS customer storefront and matching commerce dashboard.
+Premium FULUS retail storefront and matching commerce dashboard. The original approved HTML design is preserved at `docs/design-reference/fulus-original-storefront.html` and is the visual source of truth for the live Next.js storefront.
 
 ## Stack
 - Next.js App Router, React, TypeScript, Tailwind CSS
@@ -35,4 +35,4 @@ The migrations create isolated `fulus_*` commerce tables and a `fulus-product-im
 - The public catalogue requests only columns explicitly granted to anonymous users.
 - Storefront and admin share the FULUS dark/electric-blue identity.
 
-FULUS is retail-only; wholesale enquiry and trade-partner features are intentionally excluded. The cart submits an order request and reserves stock atomically. It does not collect payment or confirm delivery. Payment-provider and delivery integrations must be configured separately before paid online checkout can be enabled.
+FULUS is retail-only; wholesale enquiry and trade-partner features are intentionally excluded. Preserve the original storefront's dark/electric-blue visual language, orbital product hero, category/catalogue composition, quality section and oversized footer. Do not redesign without approval. The cart submits an order request and reserves stock atomically. It does not collect payment or confirm delivery. Payment-provider and delivery integrations must be configured separately before paid online checkout can be enabled.
