@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BatteryCharging, Check, Headphones, Minus, Plus, Search, ShieldCheck, ShoppingBag, X, Zap } from "lucide-react";
 
 type Product = {
@@ -47,6 +47,8 @@ export default function FulusStorefront({ products, settings }: { products: Prod
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
   const [orderConfirmation, setOrderConfirmation] = useState<{ order_number: string; total_amount: number } | null>(null);
+  const heroLock = useRef(false);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     try {
@@ -178,7 +180,7 @@ export default function FulusStorefront({ products, settings }: { products: Prod
             <div className="hero-cta"><a className="btn" href="#shop">EXPLORE THE STORE ↗</a><a className="btn ghost" href="#about">OUR STANDARD</a></div>
             <div className="hero-stats"><div><strong>{products.length.toString().padStart(2, "0")}</strong><small>Available essentials</small></div><div><strong>24/7</strong><small>Stay connected</small></div></div>
           </div>
-          <div className="showcase" id="showcase" onWheel={(event) => { if (Math.abs(event.deltaY) > 18) moveHero(event.deltaY > 0 ? 1 : -1); }}>
+          <div className="showcase" id="showcase" onWheel={(event) => { if (Math.abs(event.deltaY) > 18 && !heroLock.current) { moveHero(event.deltaY > 0 ? 1 : -1); heroLock.current = true; window.setTimeout(() => { heroLock.current = false; }, 550); } }} onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => { if (touchStartX.current !== null) { const distance = event.changedTouches[0].clientX - touchStartX.current; if (Math.abs(distance) > 35) moveHero(distance < 0 ? 1 : -1); touchStartX.current = null; } }}>
             <div className="orbit"/>
             <div className="orbit-center"><div><b>F.</b>POWER<br/>YOUR DAY</div></div>
             {heroProducts.map((product, index) => {
