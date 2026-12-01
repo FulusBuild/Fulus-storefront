@@ -86,3 +86,6 @@
 .admin-content .btn-primary{border-radius:2px;font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.16em}
 .admin-content .field{border-radius:2px;background:#090a0c}
 .admin-content .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.2em}
+
+/* Customer checkout and order confirmation states. */
+.cart-confirmation{min-height:320px;padding:34px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}.cart-confirmation h3{font:600 42px/.95 'Barlow Condensed',sans-serif;letter-spacing:.02em}.cart-confirmation>p:not(.kicker){max-width:320px;color:#a5aab4;font-size:12px;line-height:1.8}.cart-confirmation>strong{font:600 22px 'Barlow Condensed',sans-serif;color:#7aa4ff;letter-spacing:.08em}.cart-confirmation>span{font-size:13px}.cart-confirmation .full-button{width:100%;margin-top:10px}.checkout-form .field{font-size:13px}.checkout-form .button-blue:disabled{opacity:.55;cursor:wait;transform:none}
