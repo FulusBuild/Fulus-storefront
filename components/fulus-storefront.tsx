@@ -12,6 +12,12 @@ type CartLine = { product: Product; quantity: number };
 
 const money = (value: number) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(value);
 const categories = ["ALL", "CHARGING", "AUDIO", "PROTECTION", "ACCESSORIES"];
+const categoryTerms: Record<string, string[]> = {
+  CHARGING: ["charg", "power", "adapter", "cable"],
+  AUDIO: ["audio", "earbud", "headphone", "speaker", "sound"],
+  PROTECTION: ["case", "protect", "screen", "glass", "cover"],
+};
+const knownCategoryTerms = Object.values(categoryTerms).flat();
 
 export default function FulusStorefront({ products }: { products: Product[] }) {
   const [cart, setCart] = useState<CartLine[]>([]);
@@ -39,7 +45,10 @@ export default function FulusStorefront({ products }: { products: Product[] }) {
   const filtered = useMemo(() => products.filter((p) => {
     const matchesQuery = (p.name + " " + (p.category ?? "") + " " + (p.description ?? "")).toLowerCase().includes(query.toLowerCase());
     const c = (p.category ?? "").toLowerCase();
-    const matchesCategory = category === "ALL" || c.includes(category.toLowerCase().replace("PROTECTION", "case")) || (category === "ACCESSORIES" && !["charging", "audio", "case", "protection"].some((v) => c.includes(v)));
+    const matchesCategory = category === "ALL" ||
+      (category === "ACCESSORIES"
+        ? !knownCategoryTerms.some((term) => c.includes(term))
+        : (categoryTerms[category] ?? []).some((term) => c.includes(term)));
     return matchesQuery && matchesCategory;
   }), [products, query, category]);
   const count = cart.reduce((sum, line) => sum + line.quantity, 0);
