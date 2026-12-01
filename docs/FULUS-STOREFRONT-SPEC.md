@@ -121,7 +121,7 @@ Product names, prices, images, variants and inventory must be editable through a
 
 Implement an interactive cart dropdown/drawer showing thumbnail, product name, selected variant, quantity, unit price, remove control, subtotal and total. Support quantity increase/decrease, removal, continue shopping and proceed to checkout. Keep the cart dynamic and mobile-friendly.
 
-Checkout must be designed for configurable payment-provider integration. Do not simulate successful real payments. Until a provider is configured, clearly label payment and checkout as placeholders and do not claim an order is paid.
+The cart submits a retail order request with the customer's name and phone number (email optional). The server recalculates prices from the live catalogue, checks stock and creates the order atomically. Reserved stock is released if an administrator cancels the order. This is not payment collection: payment remains pending until an administrator records an independently confirmed payment. Do not simulate successful real payments.
 
 ## 9. Visit FULUS — physical stores
 
@@ -157,7 +157,7 @@ Keep product data separate from presentation. Prepare integration boundaries for
 - Sales synchronisation, customer records and order management.
 - Retail pricing and financial reporting.
 - Online purchases should eventually create orders in FULUS management software.
-- Inventory should update when an order is confirmed, according to configured payment/order rules.
+- Inventory is reserved atomically when an order request is submitted and released exactly once if the order is cancelled. A future POS/inventory integration must define how online reservations reconcile with branch stock.
 
 ## 14. Configuration and security
 
